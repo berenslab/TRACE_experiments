@@ -1,0 +1,40 @@
+[project]
+name = "trace-experiments"
+version = "0.9.0"
+description = "Environment to reproduce the figures of Schmors et al., TRACE (NeurIPS 2025)"
+readme = "README.md"
+requires-python = "==3.11.*"
+dependencies = [
+    # TRACE package, pinned to the version that reproduces the paper
+    "trace-neuro",
+    # Library versions of the original NeurIPS 2025 runs (Jan 2025)
+    "torch==2.5.1",
+    "torchvision==0.20.1",
+    "lightning==2.4.0",
+    "pytorch-lightning==2.4.0",
+    "lightning-utilities==0.11.9",
+    "torchmetrics==1.6.0",
+    "tsimcne==0.4.13",
+    "numpy==2.0.2",
+    "scipy==1.14.1",
+    "scikit-learn==1.6.0",
+    # Data loading, plotting and notebooks (do not affect the embeddings)
+    "h5py",
+    "pandas",
+    "matplotlib",
+    "seaborn",
+    "ipykernel",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+trace-neuro = { git = "https://github.com/berenslab/TRACE", tag = "v0.9.0" }
+torch = [{ index = "pytorch-cu118", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+torchvision = [{ index = "pytorch-cu118", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu118"
+url = "https://download.pytorch.org/whl/cu118"
+explicit = true
