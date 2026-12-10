@@ -20,8 +20,8 @@ To reproduce figures please download the data directory from [zenodo](https://ze
 
 # Reproducibility
 
+- load embedding from `./data` or run `./experiments/recompute_embeddings/run_TRACE_sc.py` to reproduce embeddings in Fig. 1 and Fig. 3c
 - The embeddings in the paper were computed on an NVIDIA A40 GPU. 
-- If you want to recompute embeddings (instead of loading them from `./data`) run TRACE in this environment, with `random_state=42`, and `num_workers=32`.
 - On other GPUs the results will differ slightly because GPU floating-point operations differ between GPUs.
 - PyTorch 2.5.1 with CUDA 11.8 does not run on the newest GPU generations (e.g. NVIDIA RTX 50xx, B200).
 
